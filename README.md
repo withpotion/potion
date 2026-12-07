@@ -56,7 +56,7 @@ Long episodes are fine. A single request tops out around 90 MB, so anything larg
 
 Potion narrates text for you — you don't need a TTS service of your own. Send text (or a link to an article, which Potion fetches and extracts itself), pick from nine voices with samples you can listen to first, and it comes back as an episode in the feed. Rendering runs in the background: your agent gets a job handle and checks back, so an hour-long episode is fine.
 
-Included time is measured in hours of finished audio — a one-time two-hour credit on the free tier, 5 hours a month on Plus, 25 on Pro. Audio you generate elsewhere and upload still works exactly as before, and never counts against it.
+Included time is measured in hours of finished audio — a one-time one-hour credit on the free tier, 5 hours a month on Plus, 25 on Pro. Audio you generate elsewhere and upload still works exactly as before, and never counts against it.
 
 ## Bundled Skills
 

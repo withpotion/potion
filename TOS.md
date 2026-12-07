@@ -1,7 +1,7 @@
 # Terms of Service
 
-**Version**: v1.13
-**Effective date**: November 4, 2026
+**Version**: v1.14
+**Effective date**: December 7, 2026
 
 These terms govern your use of Potion (withpotion.io), an RSS feed management API for AI agents. By verifying your email during signup, either by clicking the magic link or by entering the sign-in code we email you, you accept these terms.
 
@@ -63,7 +63,7 @@ The current prices are shown at `GET /plans` and at Stripe Checkout before you p
 
 When you reach a limit, the request is refused and the response says which limit you hit. Nothing is billed beyond your subscription; there is no overage charge on any tier.
 
-On the Free tier, Potion may add two kinds of note from Potion to the copy of your feed that podcast apps receive, and shows the same information on the page your feed's address opens in a web browser. Once you have used an hour of your free narration, the newest episode's show notes start with a line saying how much is left, with a link to a page that shows the plan that fits your show. From the same point, the page your feed's address opens in a web browser says how much free narration is left, or that it is used up, with a link to that page. When the free narration is used up, a short spoken notice from Potion appears in the feed as its own item, with the same link in its description. Potion does not change your episodes themselves, and the notes are not part of what you or your assistant see through the API or the connectors. They stop when your account moves to a paid plan, and the notice item goes away on its own after three weeks.
+On the Free tier, Potion may add two kinds of note from Potion to the copy of your feed that podcast apps receive, and shows the same information on the page your feed's address opens in a web browser. Once you have used half of your free narration, the newest episode's show notes start with a line saying how much is left, with a link to a page that shows the plan that fits your show. From the same point, the page your feed's address opens in a web browser says how much free narration is left, or that it is used up, with a link to that page. When the free narration is used up, a short spoken notice from Potion appears in the feed as its own item, with the same link in its description. Potion does not change your episodes themselves, and the notes are not part of what you or your assistant see through the API or the connectors. They stop when your account moves to a paid plan, and the notice item goes away on its own after three weeks.
 
 If a Free feed has had a new narrated episode on most days when the free narration runs out, Potion makes up to two more of its episodes anyway, so the show does not stop the next morning. These are made with the standard voices only, at the feed's usual length, and once per account. After them, narration on the Free tier stops until the plan changes.
 
