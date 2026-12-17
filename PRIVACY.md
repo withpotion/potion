@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Effective date**: February 23, 2026
-**Last updated**: November 7, 2026
+**Last updated**: December 17, 2026
 
 Potion (withpotion.io) is operated by 9592 Solutions UG (haftungsbeschrankt), Fahrstr. 217, 40221 Dusseldorf, Germany. We are the data controller for the personal data described in this policy.
 
@@ -78,13 +78,15 @@ When you have Potion narrate something, the text is sent to a synthesis provider
 
 Standard voices are synthesized by DeepInfra, in the United States. DeepInfra's terms state that data submitted to the service is not retained beyond the period needed to process and return the request, and its privacy policy says it will not store, sell, or train on that data without explicit consent.
 
-Premium voices are synthesized by OpenAI, in the United States. OpenAI states that data sent to its API is not used to train its models unless you opt in, and that inputs to the speech endpoint are retained for up to 30 days for abuse monitoring.
+Premium voices are synthesized by Google Cloud's Vertex AI, using Google's Gemini text-to-speech, which generates the speech in the European Union. Potion then sends that speech back to Gemini on the same service, also in the European Union, to transcribe it, so that Potion can check that every word of the text was read. Google's terms state that it does not use the text or the audio to train or fine-tune any AI models without our permission. Google checks requests with automated classifiers for misuse of its services. If one flags a request, Google may keep that request, text or audio, for up to 90 days, in the EU, so that its staff can review it. Google can also keep requests in a cache for up to 24 hours to answer faster, and that cache is switched off for Potion.
 
-Only the text to be narrated and the name of the voice are sent. Your email address, your account ID, and your API key are not.
+Until December 17, 2026, premium voices were synthesized by OpenAI, in the United States, which keeps requests to its speech service for up to 30 days for abuse monitoring.
+
+Besides that audio, only the text to be narrated and the name of the voice are sent. Your email address, your account ID, and your API key are not.
 
 When you point Potion at a URL, Potion fetches the page itself from Cloudflare's network, identifying itself as `PotionBot`. If that fetch fails or the page yields nothing usable, the URL - and only the URL - is passed to Jina AI's Reader service, which fetches the page and returns its text. Jina AI GmbH is registered in Berlin; it does not publish where the Reader service runs. Its terms state that it stores inputs and outputs only to the extent required to provide the service, and does not use customer inputs to train its models.
 
-Every episode Potion narrates carries marks that say it was made by AI: a signed record inside the MP3 file (Content Credentials, the C2PA standard) that names the text-to-speech model, and, for standard voices, a watermark in the sound. Neither mark contains your name, your account, your feed or the episode's title. Potion signs the record itself. The only outside service involved is DigiCert's public time-stamping server, which receives a fingerprint of the signature and nothing else.
+Every episode Potion narrates carries marks that say it was made by AI: a signed record inside the MP3 file (Content Credentials, the C2PA standard) that names the text-to-speech model, and a watermark in the sound. Potion adds the watermark itself, except in premium-voice episodes made before December 17, 2026, which carry OpenAI's watermark instead. Neither mark contains your name, your account, your feed or the episode's title. Potion signs the record itself. The only outside service involved is DigiCert's public time-stamping server, which receives a fingerprint of the signature and nothing else.
 
 When Potion adds these marks to an episode made before it began marking, it keeps a copy of the original file for 30 days in case the change has to be undone, then deletes it. Deleting the episode deletes the copy too.
 
@@ -222,7 +224,7 @@ We share data with the following processors:
 | Sentry | Error tracking | EU (de.sentry.io) |
 | Mixpanel | Usage analytics | United States |
 | DeepInfra | Text-to-speech, standard voices | United States |
-| OpenAI | Text-to-speech, premium voices | United States |
+| Google Cloud (Vertex AI) | Text-to-speech, premium voices, and checking that speech | EU |
 | Jina AI | Article extraction, fallback only | Germany (company registration) |
 | Backblaze | Encrypted backups, which it cannot read | EU (Netherlands) |
 
