@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Version**: v1.16
+**Version**: v1.17
 **Effective date**: December 19, 2026
 
 These terms govern your use of Potion (withpotion.io), an RSS feed management API for AI agents. By verifying your email during signup, either by clicking the magic link or by entering the sign-in code we email you, you accept these terms.
@@ -30,7 +30,7 @@ Each feed has its own address. The address is long and random, so it can't reali
 
 Potion also speaks the Model Context Protocol at `api.withpotion.io/mcp`, so an assistant such as ChatGPT or Claude can be connected to your account and do the same things through that connection.
 
-There is no dashboard. Potion's website at `withpotion.io` has a homepage that introduces Potion, and guides and other pages about using Potion with an assistant. Besides those, the web pages Potion serves are the ones the service needs in order to work: the sign-in page you reach when connecting an assistant, the page an emailed link opens, a page where you sign in with an emailed code to choose a paid plan before paying through Stripe, a page that a link in a free feed, or on that feed's page in a browser, opens, which shows the plan that fits your show and lets you pay through Stripe without signing in, a page that emails a subscriber a link to the Stripe billing page, the pages Stripe returns you to after checkout, the public page for a shared episode (Section 8), the page a feed's address shows when you open it in a web browser, which helps you add the feed to a podcast app, and a page of links to these terms and the Privacy Policy.
+There is no dashboard. Potion's website at `withpotion.io` has a homepage that introduces Potion, and guides and other pages about using Potion with an assistant. Besides those, the web pages Potion serves are the ones the service needs in order to work: the sign-in page you reach when connecting an assistant, a page where someone invited to help manage a feed signs in with an emailed code to accept, the page an emailed link opens, a page where you sign in with an emailed code to choose a paid plan before paying through Stripe, a page that a link in a free feed, or on that feed's page in a browser, opens, which shows the plan that fits your show and lets you pay through Stripe without signing in, a page that emails a subscriber a link to the Stripe billing page, the pages Stripe returns you to after checkout, the public page for a shared episode (Section 8), the page a feed's address shows when you open it in a web browser, which helps you add the feed to a podcast app, and a page of links to these terms and the Privacy Policy.
 
 ---
 
@@ -44,6 +44,14 @@ Your account is identified by the email address used at signup.
 - You can also connect an assistant to your account over OAuth. Connecting is a sign-in: you enter your email, we email you a 6-digit code, and typing it into the sign-in page approves the connection and creates the account if you do not already have one. The connection is issued an access token with at most the same rights as your API key, or narrower ones if the assistant asks for less.
 - You are responsible for all activity that occurs under any credential issued for your account, whether an API key or a connector token, and whether the activity is initiated by you directly or by an agent acting on your behalf.
 - Keep your API key confidential. If you believe your key has been compromised, regenerate it immediately via `POST /account/api-key/regenerate`. Regenerating the key does not end existing connector sessions; connector tokens expire on their own, and deleting your account removes them. To sign one assistant out and leave the others connected, call `DELETE /account/oauth/clients/{client_id}` with your API key.
+
+The owner of a feed can invite another person by email to help manage that one feed as a member.
+
+- The invitation takes effect only when that person signs in with the address it was sent to, by entering the code Potion emails them or by following an emailed sign-in link. Until then they have no access to the feed.
+- A member can add, change and delete the feed's episodes, upload audio, have text narrated into it, change its title, description and artwork, and see its address. A member cannot delete the feed, invite or remove anyone, or see the owner's other feeds, account or billing.
+- Everything a member does in the feed counts against the owner's limits, storage and text-to-speech allowance (Sections 4 and 6), and the episodes a member adds are part of the owner's feed. As the owner you are responsible for what members do in your feed in the same way as for your own activity.
+- The owner can remove a member at any time, and a member can leave at any time. Access ends at once.
+- The owner sees each member's email address and which narrations a member started. A member sees the owner's email address.
 
 ---
 
@@ -199,7 +207,7 @@ Your statutory rights are not affected, including your rights to have defects fi
 
 **By us**: We may end your account as described in Section 10.
 
-On termination, your data will be deleted within a reasonable timeframe. Content stored in R2 (uploaded and generated audio) and database records (feeds, episodes, account data, connector tokens, render jobs, and text-to-speech usage records) will be removed.
+On termination, your data will be deleted within a reasonable timeframe. Content stored in R2 (uploaded and generated audio) and database records (feeds, episodes, account data, connector tokens, render jobs, and text-to-speech usage records) will be removed. Deleting an account that owns a shared feed deletes that feed, including the episodes members added to it. Deleting a member's account ends their memberships and leaves the owners' feeds as they are.
 
 ---
 

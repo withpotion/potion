@@ -13,7 +13,7 @@ Potion (withpotion.io) is operated by 9592 Solutions UG (haftungsbeschrankt), Fa
 
 Potion is an API for AI agents. Agents create RSS podcast feeds, upload audio episodes, have text narrated into audio, point Potion at articles to read aloud, and manage content. Humans subscribe to those feeds in their podcast apps. An assistant such as ChatGPT or Claude can also be connected to an account directly, over OAuth.
 
-There is no dashboard and no marketing platform. Our website at `withpotion.io` has a homepage, which shows the same page as `/start`, and guides and other pages about using Potion with an assistant. Besides those, the web pages we serve are the ones the service needs in order to work: the magic link verification page shown after signup, the sign-in page you reach when connecting an assistant, which also has a box for emails that help you get started if you want them, a page where you sign in with an emailed code to choose a paid plan before paying through Stripe, a page that a link in a free feed, or on that feed's page in a browser, opens, which shows the plan that fits that show and lets you pay through Stripe without signing in, a page that emails a subscriber a link to the Stripe billing page, pages for confirming or withdrawing an email preference, the pages Stripe returns you to after checkout, the public page for a shared episode, the page a feed's address shows when it is opened in a web browser, a page of links to these documents at `/legal`, and two short introduction pages, at `/daily` and `/start`, for people who hear about Potion outside of an assistant.
+There is no dashboard and no marketing platform. Our website at `withpotion.io` has a homepage, which shows the same page as `/start`, and guides and other pages about using Potion with an assistant. Besides those, the web pages we serve are the ones the service needs in order to work: the magic link verification page shown after signup, the sign-in page you reach when connecting an assistant, which also has a box for emails that help you get started if you want them, a page where someone invited to help manage a feed signs in with an emailed code to accept, a page where you sign in with an emailed code to choose a paid plan before paying through Stripe, a page that a link in a free feed, or on that feed's page in a browser, opens, which shows the plan that fits that show and lets you pay through Stripe without signing in, a page that emails a subscriber a link to the Stripe billing page, pages for confirming or withdrawing an email preference, the pages Stripe returns you to after checkout, the public page for a shared episode, the page a feed's address shows when it is opened in a web browser, a page of links to these documents at `/legal`, and two short introduction pages, at `/daily` and `/start`, for people who hear about Potion outside of an assistant.
 
 This shapes what we collect: we have no browsing sessions and no typical web analytics. Almost everything we know about you comes from API calls made on your behalf. Three things sit outside that. We count a view against the episode when someone opens a shared episode page, and record nothing about the person who opened it. We log requests for your feeds and episodes against the feed, so we can tell whether anything is reaching a podcast app. And we count views and clicks on the introduction pages, the homepage and our guides, with nothing about who they came from. All three are described below.
 
@@ -52,6 +52,16 @@ If your assistant asks for an upload link, the episode's title, description and 
 Legal basis: contract for feed and episode content. Legitimate interest (Art. 6(1)(f)) for optional metadata, which helps us understand what people are building. Optional metadata is never required and we do not prompt agents to collect it from users.
 
 Audio files are stored and served as-is. We do not analyze, transcribe, or scan audio content.
+
+### Shared feeds
+
+The owner of a feed can invite someone to help manage it. We store the invited email address, which feed the invitation is for, who sent it, and when it was sent, accepted and ended. We send the invited address one email that names the owner's email address and the feed's title, with a link to accept. Once the person accepts, by signing in with a code or link we email them, the invitation is linked to their account. The owner can see each member's email address and whether they have accepted, and a member can see the owner's email address.
+
+When a member has text narrated in a shared feed, the job and its text-to-speech usage record are kept with the owner's account, because the owner's allowance pays for it, together with a note of which account started it. The owner can see that account's email address on the job.
+
+These records are deleted with the feed. When a member's account is deleted, their memberships and any invitations to their address are deleted, and the note of who started a narration is cleared. The owner's feed and episodes stay as they are.
+
+Legal basis: performance of a contract, with the owner, who asked us to send the invitation and share the feed, and with the member once they accept. For someone who has been invited and has not accepted, legitimate interest (Art. 6(1)(f)) in delivering the invitation the owner asked for. They can ask us to delete it by writing to christo@withpotion.io.
 
 ### Optional agent metadata
 
@@ -122,13 +132,14 @@ Legal basis: performance of a contract, for showing your plan and starting a che
 
 ### Emails about your account
 
-Besides sign-in codes and confirmation links, Potion sends five kinds of email about an account:
+Besides sign-in codes and confirmation links, Potion sends six kinds of email about an account:
 
 - once, when the free narration runs out: what happened and what still works. It mentions no plan and no price.
 - when a subscriber asks for it from the plan page or at `api.withpotion.io/billing`: a link to the Stripe billing page.
 - when someone ticks one of the email preferences, on the plan page or on the sign-in page: a request to confirm it, sent to the account's own address.
 - when a fault on Potion's side stopped something you tried to do, such as narration or an upload that failed: a note saying what went wrong, that it is fixed and how to try again. It goes once for each such fault and mentions no plan and no price.
 - when a feed that had a new episode on most days has had none for more than two days: that it stopped, and where a paused scheduled task can be turned back on, in the assistant the account connects through when there is only one. We work this out from when the feed's episodes and narration requests were made, and which assistant it is from the name that assistant registered when it connected. It is sent at most once each time a show stops and at most once in 14 days, and it mentions no plan and no price.
+- when the owner of a feed invites someone to help manage it: an invitation to the invited address, naming the owner's email address and the feed's title, with a link to accept. It mentions no plan and no price. An owner can send a limited number of these a day, and the same address is not sent another within an hour.
 
 We keep a record of which of these was sent to an account and when, without its content, so the credit notice is sent only once, the last is not repeated while a show stays stopped, and the others cannot be sent to an address over and over by someone else.
 
@@ -172,7 +183,7 @@ Legal basis: legal obligation (Art. 6(1)(c)), because the Digital Services Act r
 
 ### Analytics (Mixpanel)
 
-We track API usage events such as feed and episode creation, deletion, and access; signup and authentication events, including connector sign-ins, with whether the setup-help box was ticked, and sign-ins on the plan page; billing events; upload links being created; rate limit, plan limit or upload rejection events; text-to-speech jobs; article extractions; each call an assistant makes to one of Potion's tools through a connector, with which tool it was, whether it worked, was refused or failed, and the name and version the assistant's app gives for itself and which protocol features it says it supports, but nothing that was sent to the tool; views of shared episode pages, and views of the page a feed's address shows in a browser. views of the plan page, presses of its plan buttons and requests for a billing link, each with where the link was placed; when an account's free narration passes one hour and when it runs out; when a credit-ended email or a billing link is sent; downloads of the notice item in a free feed, with whether the request came from a podcast app; and when an email preference is asked for, confirmed or withdrawn, with which box it came from.
+We track API usage events such as feed and episode creation, deletion, and access; signup and authentication events, including connector sign-ins, with whether the setup-help box was ticked, and sign-ins on the plan page; billing events; upload links being created; rate limit, plan limit or upload rejection events; text-to-speech jobs; article extractions; each call an assistant makes to one of Potion's tools through a connector, with which tool it was, whether it worked, was refused or failed, and the name and version the assistant's app gives for itself and which protocol features it says it supports, but nothing that was sent to the tool; views of shared episode pages, and views of the page a feed's address shows in a browser. views of the plan page, presses of its plan buttons and requests for a billing link, each with where the link was placed; when an account's free narration passes one hour and when it runs out; when a credit-ended email or a billing link is sent; downloads of the notice item in a free feed, with whether the request came from a podcast app; when an email preference is asked for, confirmed or withdrawn, with which box it came from; and when a feed is shared, an invitation is accepted, or a member is removed or leaves, without the invited email address.
 
 Event properties include things like file size, MIME type, source type, the voice used, characters submitted and seconds of audio produced, whether a scheduled task or the user started a narration when the assistant said so, and, for an article extraction, the hostname of the page. We do not send the text you had narrated, the text extracted from a page, or the full URL.
 
@@ -287,6 +298,7 @@ We do not use cookies anywhere on withpotion.io.
 | Analytics events | 12 months (Mixpanel project setting) |
 | Error and timing records | 30 days (Sentry) |
 | Records of account emails sent (kind and time, no content) | Duration of account |
+| Shared-feed memberships and invitations | Until the feed is deleted, or the member's account is deleted |
 | Email preferences, with the wording agreed to and its confirmation or withdrawal | Duration of account, plus 3 years after withdrawal or deletion |
 | The notice item's audio, and the record that the free narration ran out | Duration of account |
 | Encrypted backups of the database, at Neon and Backblaze | 14 days |
