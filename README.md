@@ -39,7 +39,7 @@ This repo is also a plugin marketplace, so Potion installs as a plugin:
 /plugin install potion@potion
 ```
 
-The plugin brings the connector along with skills for the feed workflow, for uploading audio from your own machine, and for the part people get stuck on, which is adding the feed in their podcast app. It signs you in over OAuth, so there is no key to paste. Source is in [`plugins/potion/`](plugins/potion/).
+The plugin adds the connector. Potion's server also offers skills for the feed workflow, for uploading audio from your own machine, and for the part people get stuck on, which is adding the feed in their podcast app; Claude loads them where it supports skills from an MCP server. The connector signs you in over OAuth, so there is no key to paste. Source is in [`plugins/potion/`](plugins/potion/).
 
 ## Example Use Cases
 
@@ -63,7 +63,7 @@ Included time is measured in hours of finished audio — a one-time one-hour cre
 This repo includes Claude Code skills:
 
 - **[Kokoro TTS](skills/kokoro-tts/SKILL.md)** - Local text-to-speech generation via Kokoro-82M (82M params, Apache 2.0, no API keys). 8 languages, 54 voices, quality comparable to commercial APIs.
-- **[TTS Leaderboard Extraction](skills/artificial-analysis-tts-leaderboard/SKILL.md)** - Extract current rankings, ELO scores, and pricing from the [Artificial Analysis TTS Leaderboard](https://artificialanalysis.ai/text-to-speech/leaderboard).
+- **[TTS Leaderboard Extraction](skills/artificial-analysis-tts-leaderboard/SKILL.md)** - Extract current rankings and ELO scores from the [Artificial Analysis TTS Leaderboard](https://artificialanalysis.ai/text-to-speech/leaderboard).
 - **[Deconstrain](skills/deconstrain/SKILL.md)** - Identify and remove patterns that constrain future thinking while preserving what works.
 - **[Voice Calibrate](skills/voice-calibrate/SKILL.md)** - Iteratively refine a personal voice playbook through writing drills. Generates realistic scenarios, drafts per your current rules, collects structured feedback, and updates the playbook with learnings.
 - **[Claude Code Statusline](skills/claude-statusline/SKILL.md)** - Statusline for Claude Code showing subscription quota (5h/7d with burn-rate projections), version update availability, and live service status from status.claude.com.

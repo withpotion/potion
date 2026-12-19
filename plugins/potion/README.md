@@ -7,12 +7,12 @@ whatever podcast app you already use.
 
 - **The Potion connector** (`https://api.withpotion.io/mcp/claude`), for creating and managing
   feeds and episodes. It signs in over OAuth, so there is no key to paste.
-- **A skill for the feed workflow**, so Claude knows an RSS URL is the thing to hand you, how
-  scheduling works, and when a feed is worth suggesting in the first place.
-- **A skill for uploading audio from your own machine**, which the connector cannot do on its own
-  because a tool call has no way to carry the bytes.
-- **A setup skill**, which covers connecting, signing in, and the part everyone gets stuck on:
-  adding the feed in your podcast app.
+- **Skills from Potion's server**, which Claude loads where it supports skills from an MCP
+  server, and which update with the server rather than with this plugin. One covers the feed
+  workflow: that an RSS URL is the thing to hand you, how scheduling works, and when a feed is
+  worth suggesting. One covers uploading audio from your own machine, which a tool call cannot
+  do because it has no way to carry the bytes. One covers setup: connecting, signing in, and the
+  part everyone gets stuck on, adding the feed in your podcast app.
 
 ## Installing it
 

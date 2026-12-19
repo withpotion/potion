@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Effective date**: February 23, 2026
-**Last updated**: December 17, 2026
+**Last updated**: December 19, 2026
 
 Potion (withpotion.io) is operated by 9592 Solutions UG (haftungsbeschrankt), Fahrstr. 217, 40221 Dusseldorf, Germany. We are the data controller for the personal data described in this policy.
 
@@ -32,7 +32,7 @@ When you sign up, we store:
 - Storage usage in bytes
 - Account creation and update timestamps
 - Connector records: which assistants have been connected to your account, and their access tokens stored as SHA-256 hashes rather than in readable form
-- A record of each text-to-speech job: the voice used, the number of characters submitted, the seconds of audio produced, and when
+- A record of each text-to-speech job: the voice used, the number of characters submitted, the seconds of audio produced, when, and which connected assistant started it, where one did
 
 Legal basis: performance of a contract (GDPR Art. 6(1)(b)). We need this data to authenticate requests, enforce limits, and manage billing.
 

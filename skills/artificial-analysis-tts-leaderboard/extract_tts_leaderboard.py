@@ -1,45 +1,49 @@
 #!/usr/bin/env python3
-"""Extract TTS leaderboard data from Artificial Analysis.
-
-The page embeds data in React Server Component (RSC) payloads via
-self.__next_f.push() calls. Model data appears in multiple pushes,
-one per leaderboard view (Global, US accent, UK accent, categories).
-
-Key insight: The "formatted" object has display strings but uses RSC
-references ($L...) for prices after rank ~9. The "values" object always
-has raw numeric data, so we extract from there.
-
-Usage:
-    # Pretty table output
-    python3 extract_tts_leaderboard.py
-
-    # JSON output
-    python3 extract_tts_leaderboard.py --json
-
-    # Save HTML and reuse (skip fetch)
-    curl -s https://artificialanalysis.ai/text-to-speech/leaderboard > /tmp/tts.html
-    python3 extract_tts_leaderboard.py --html /tmp/tts.html
-"""
-import sys
-import re
+"""Read AA's global free TTS board, or parse a saved legacy leaderboard with --html."""
+import argparse
 import json
-import subprocess
+import math
+import os
+import re
+import sys
 from pathlib import Path
+import urllib.request
 
 
-def fetch_html(cache_path: str | None = None) -> str:
-    """Fetch leaderboard HTML, optionally from a cached file."""
-    if cache_path and Path(cache_path).exists():
-        return Path(cache_path).read_text()
+def fetch_rows():
+    key = os.environ.get("ARTIFICIAL_ANALYSIS_API_KEY")
+    if not key:
+        raise ValueError("Set ARTIFICIAL_ANALYSIS_API_KEY for the live board")
+    request = urllib.request.Request("https://artificialanalysis.ai/api/v2/media/text-to-speech/models/free",
+                                     headers={"x-api-key": key, "Accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.load(response)
+    pagination = payload.get("pagination", {}) if isinstance(payload, dict) else None
+    if not isinstance(pagination, dict) or pagination.get("has_more") or pagination.get("total_pages", 1) != 1:
+        raise ValueError("Expected a single AA TTS response, not an incomplete board")
+    return payload.get("data")
 
-    result = subprocess.run(
-        ["curl", "-s", "https://artificialanalysis.ai/text-to-speech/leaderboard"],
-        capture_output=True, text=True, timeout=30
-    )
-    html = result.stdout
-    if cache_path:
-        Path(cache_path).write_text(html)
-    return html
+
+def global_board(rows):
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("No AA TTS rows in data")
+    board = []
+    for position, row in enumerate(rows, 1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Invalid AA TTS row {position}")
+        creator = row.get("model_creator")
+        if not isinstance(creator, dict) or not creator.get("name"):
+            raise ValueError(f"Missing model_creator.name in AA TTS row {position}")
+        for field in ("id", "name"):
+            if not isinstance(row.get(field), str) or not row[field]:
+                raise ValueError(f"Missing {field} in AA TTS row {position}")
+        for field in ("elo", "ci_95"):
+            if type(row.get(field)) not in (int, float) or not math.isfinite(row[field]):
+                raise ValueError(f"Missing or invalid {field} in AA TTS row {position}")
+        board.append(dict(id=row["id"], name=row["name"], creator=creator["name"],
+                          elo=row["elo"], ci_95=row["ci_95"]))
+    board.sort(key=lambda entry: entry["elo"], reverse=True)
+    return [dict(rank=rank, **entry) for rank, entry in enumerate(board, 1)]
 
 
 def extract_rsc_pushes(html: str) -> list[str]:
@@ -206,43 +210,38 @@ def print_leaderboard(name: str, models: list[dict]):
 
 
 def main():
-    import argparse
-    parser = argparse.ArgumentParser(description="Extract TTS leaderboard data")
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Output as JSON")
-    parser.add_argument("--html", help="Path to cached HTML file")
-    parser.add_argument("--leaderboard", "-l", default="global",
-                        help="Which leaderboard to show (global, us_accent, uk_accent, etc.)")
-    parser.add_argument("--all", "-a", action="store_true",
-                        help="Show all leaderboards")
+    parser.add_argument("--html", type=Path, help="Read a saved legacy HTML file offline")
+    parser.add_argument("--leaderboard", "-l", default="global", help="global, or variant_N with --html")
+    parser.add_argument("--all", "-a", action="store_true", help="All boards in a saved file")
     args = parser.parse_args()
-
-    html = fetch_html(args.html)
-    leaderboards = extract_all_leaderboards(html)
-
-    if args.json:
-        if args.all:
-            print(json.dumps(leaderboards, indent=2))
-        else:
-            data = leaderboards.get(args.leaderboard, [])
-            print(json.dumps(data, indent=2))
-    else:
-        if args.all:
-            for name, models in leaderboards.items():
-                print_leaderboard(name, models)
-        else:
-            data = leaderboards.get(args.leaderboard)
-            if data:
-                print_leaderboard(args.leaderboard, data)
+    try:
+        if args.html:
+            boards = extract_all_leaderboards(args.html.read_text())
+            if not boards or (not args.all and args.leaderboard not in boards):
+                parser.error(f"No matching leaderboard in {args.html}; available: {', '.join(boards) or 'none'}")
+            if args.json:
+                print(json.dumps(boards if args.all else boards[args.leaderboard], indent=2))
             else:
-                print(f"Leaderboard '{args.leaderboard}' not found.")
-                print(f"Available: {', '.join(leaderboards.keys())}")
-
-        # Summary
-        print(f"\n{'=' * 130}")
-        print("SUMMARY")
-        for name, models in leaderboards.items():
-            marker = " <--" if name == args.leaderboard and not args.all else ""
-            print(f"  {name}: {len(models)} models{marker}")
+                for name, models in boards.items():
+                    if args.all or args.leaderboard == name:
+                        print_leaderboard(name, models)
+            return
+        if args.all or args.leaderboard != "global":
+            parser.error("The free API has no accent/category variants; use --html with a saved page")
+        board = global_board(fetch_rows())
+    except (OSError, ValueError, RuntimeError) as exc:
+        parser.error(str(exc))
+    print("Global only, ordinal rank by Elo. AA free has no price, release date, win rate, "
+          "appearances, open weights or accent/category variants.", file=sys.stderr)
+    if args.json:
+        print(json.dumps(board, indent=2))
+    else:
+        print(f"{'#':<4} {'Model':<40} {'Creator':<22} {'Elo':>8} {'±95% CI':>8}")
+        for row in board:
+            print(f"{row['rank']:<4} {row['name']:<40} {row['creator']:<22} "
+                  f"{row['elo']:>8} {row['ci_95']:>8}")
 
 
 if __name__ == "__main__":
