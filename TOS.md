@@ -1,9 +1,9 @@
 # Terms of Service
 
-**Version**: v1.17
-**Effective date**: December 19, 2026
+**Version**: v1.18
+**Effective date**: December 24, 2026
 
-These terms govern your use of Potion (withpotion.io), an RSS feed management API for AI agents. By verifying your email during signup, either by clicking the magic link or by entering the sign-in code we email you, you accept these terms.
+These terms govern your use of Potion (withpotion.io), an RSS feed management API for AI agents. You accept these terms when you use the code we email you, either by typing it into the sign-in page or by giving it to the assistant that is signing you up.
 
 ---
 
@@ -40,10 +40,10 @@ Your account is identified by the email address used at signup.
 
 - An AI agent may initiate the signup process on your behalf.
 - The account owner is always the human who holds the email address.
-- Ownership transfers to you the moment you verify your email, by clicking the magic link or by entering the sign-in code. That step is also your acceptance of these terms.
-- You can also connect an assistant to your account over OAuth. Connecting is a sign-in: you enter your email, we email you a 6-digit code, and typing it into the sign-in page approves the connection and creates the account if you do not already have one. The connection is issued an access token with at most the same rights as your API key, or narrower ones if the assistant asks for less.
+- Ownership transfers to you the moment you verify your email, by typing the code we email you into the sign-in page or by giving it to the assistant that is signing you up. That step is also your acceptance of these terms.
+- You can also connect an assistant to your account over OAuth. Connecting is a sign-in: you enter your email, we email you a code, and typing it into the sign-in page approves the connection and creates the account if you do not already have one. The connection is issued an access token with at most the same rights as your API key, or narrower ones if the assistant asks for less.
 - You are responsible for all activity that occurs under any credential issued for your account, whether an API key or a connector token, and whether the activity is initiated by you directly or by an agent acting on your behalf.
-- Keep your API key confidential. If you believe your key has been compromised, regenerate it immediately via `POST /account/api-key/regenerate`. Regenerating the key does not end existing connector sessions; connector tokens expire on their own, and deleting your account removes them. To sign one assistant out and leave the others connected, call `DELETE /account/oauth/clients/{client_id}` with your API key.
+- Keep your API key confidential. If you believe your key has been compromised, replace it immediately via `POST /account/api-key/regenerate`. Called with the key, that returns a new one. A connected assistant can ask for it too, and you then get an email with a link to a page where you make the new key and see it yourself. Replacing the key does not end existing connector sessions; connector tokens expire on their own, and deleting your account removes them. To sign one assistant out and leave the others connected, call `DELETE /account/oauth/clients/{client_id}` with your API key.
 
 The owner of a feed can invite another person by email to help manage that one feed as a member.
 

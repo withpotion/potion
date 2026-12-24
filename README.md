@@ -22,7 +22,7 @@ Read this README to understand what Potion can do, then head to [api.withpotion.
 
 ## Connect Potion to ChatGPT, Claude or another assistant
 
-Potion speaks MCP at `https://api.withpotion.io/mcp`. In ChatGPT, add Potion from its page in the ChatGPT directory. In Claude, or any other assistant that can add an MCP server, add that address as a custom connector and choose to sign in with OAuth. Potion asks for your email address and emails you a 6-digit code. Once you type it in, your assistant is connected, and if you're new to Potion this also creates your account. After that your assistant can make feeds and add episodes without you writing any code.
+Potion speaks MCP at `https://api.withpotion.io/mcp`. In ChatGPT, add Potion from its page in the ChatGPT directory. In Claude, or any other assistant that can add an MCP server, add that address as a custom connector and choose to sign in with OAuth. Potion asks for your email address and emails you a code. Once you type it in, your assistant is connected, and if you're new to Potion this also creates your account. After that your assistant can make feeds and add episodes without you writing any code.
 
 In Claude's "Add custom connector" dialog, choose "Sign in now" under Authentication and "Register automatically" under OAuth client. Claude suggests other options for both, and Potion doesn't work with them.
 

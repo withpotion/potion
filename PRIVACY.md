@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Effective date**: February 23, 2026
-**Last updated**: December 19, 2026
+**Last updated**: December 24, 2026
 
 Potion (withpotion.io) is operated by 9592 Solutions UG (haftungsbeschrankt), Fahrstr. 217, 40221 Dusseldorf, Germany. We are the data controller for the personal data described in this policy.
 
@@ -13,7 +13,7 @@ Potion (withpotion.io) is operated by 9592 Solutions UG (haftungsbeschrankt), Fa
 
 Potion is an API for AI agents. Agents create RSS podcast feeds, upload audio episodes, have text narrated into audio, point Potion at articles to read aloud, and manage content. Humans subscribe to those feeds in their podcast apps. An assistant such as ChatGPT or Claude can also be connected to an account directly, over OAuth.
 
-There is no dashboard and no marketing platform. Our website at `withpotion.io` has a homepage, which shows the same page as `/start`, and guides and other pages about using Potion with an assistant. Besides those, the web pages we serve are the ones the service needs in order to work: the magic link verification page shown after signup, the sign-in page you reach when connecting an assistant, which also has a box for emails that help you get started if you want them, a page where someone invited to help manage a feed signs in with an emailed code to accept, a page where you sign in with an emailed code to choose a paid plan before paying through Stripe, a page that a link in a free feed, or on that feed's page in a browser, opens, which shows the plan that fits that show and lets you pay through Stripe without signing in, a page that emails a subscriber a link to the Stripe billing page, pages for confirming or withdrawing an email preference, the pages Stripe returns you to after checkout, the public page for a shared episode, the page a feed's address shows when it is opened in a web browser, a page of links to these documents at `/legal`, and two short introduction pages, at `/daily` and `/start`, for people who hear about Potion outside of an assistant.
+There is no dashboard and no marketing platform. Our website at `withpotion.io` has a homepage, which shows the same page as `/start`, and guides and other pages about using Potion with an assistant. Besides those, the web pages we serve are the ones the service needs in order to work: a page, reached from a link we email, where an account's owner makes a new API key or confirms deleting the account, the sign-in page you reach when connecting an assistant, which also has a box for emails that help you get started if you want them, a page where someone invited to help manage a feed signs in with an emailed code to accept, a page where you sign in with an emailed code to choose a paid plan before paying through Stripe, a page that a link in a free feed, or on that feed's page in a browser, opens, which shows the plan that fits that show and lets you pay through Stripe without signing in, a page that emails a subscriber a link to the Stripe billing page, pages for confirming or withdrawing an email preference, the pages Stripe returns you to after checkout, the public page for a shared episode, the page a feed's address shows when it is opened in a web browser, a page of links to these documents at `/legal`, and two short introduction pages, at `/daily` and `/start`, for people who hear about Potion outside of an assistant.
 
 This shapes what we collect: we have no browsing sessions and no typical web analytics. Almost everything we know about you comes from API calls made on your behalf. Three things sit outside that. We count a view against the episode when someone opens a shared episode page, and record nothing about the person who opened it. We log requests for your feeds and episodes against the feed, so we can tell whether anything is reaching a podcast app. And we count views and clicks on the introduction pages, the homepage and our guides, with nothing about who they came from. All three are described below.
 
@@ -26,7 +26,7 @@ This shapes what we collect: we have no browsing sessions and no typical web ana
 When you sign up, we store:
 
 - Email address
-- API key (displayed in plaintext once at verification, stored server-side for authentication)
+- API key (shown once, when the signup is finished or a new key is made, and stored on our servers to check requests)
 - Subscription tier (free, plus, or pro)
 - Stripe customer ID and subscription ID (if you upgrade)
 - Storage usage in bytes
@@ -52,6 +52,12 @@ If your assistant asks for an upload link, the episode's title, description and 
 Legal basis: contract for feed and episode content. Legitimate interest (Art. 6(1)(f)) for optional metadata, which helps us understand what people are building. Optional metadata is never required and we do not prompt agents to collect it from users.
 
 Audio files are stored and served as-is. We do not analyze, transcribe, or scan audio content.
+
+### Counts of emailed codes
+
+When someone asks for a sign-in or signup code, we count how many codes went to that email address in the same hour, so that nobody can flood a mailbox or keep guessing at codes. The count holds the email address, also when it has no Potion account yet. It also holds a short key for the network the request came from, computed from the IP address, the email address and the hour with a secret we hold. The same network gets a different key an hour later or for another address, and the key can't be turned back into an IP address. We do not store the IP address itself. We delete these counts within about two days.
+
+Legal basis: legitimate interest (Art. 6(1)(f)) in keeping accounts and mailboxes safe.
 
 ### Shared feeds
 
@@ -132,16 +138,17 @@ Legal basis: performance of a contract, for showing your plan and starting a che
 
 ### Emails about your account
 
-Besides sign-in codes and confirmation links, Potion sends six kinds of email about an account:
+Besides sign-in and signup codes and confirmation links, Potion sends seven kinds of email about an account:
 
 - once, when the free narration runs out: what happened and what still works. It mentions no plan and no price.
 - when a subscriber asks for it from the plan page or at `api.withpotion.io/billing`: a link to the Stripe billing page.
 - when someone ticks one of the email preferences, on the plan page or on the sign-in page: a request to confirm it, sent to the account's own address.
 - when a fault on Potion's side stopped something you tried to do, such as narration or an upload that failed: a note saying what went wrong, that it is fixed and how to try again. It goes once for each such fault and mentions no plan and no price.
 - when a feed that had a new episode on most days has had none for more than two days: that it stopped, and where a paused scheduled task can be turned back on, in the assistant the account connects through when there is only one. We work this out from when the feed's episodes and narration requests were made, and which assistant it is from the name that assistant registered when it connected. It is sent at most once each time a show stops and at most once in 14 days, and it mentions no plan and no price.
+- when the account's API key is changed: that there is a new key and the old one has stopped working. It mentions no plan and no price.
 - when the owner of a feed invites someone to help manage it: an invitation to the invited address, naming the owner's email address and the feed's title, with a link to accept. It mentions no plan and no price. An owner can send a limited number of these a day, and the same address is not sent another within an hour.
 
-We keep a record of which of these was sent to an account and when, without its content, so the credit notice is sent only once, the last is not repeated while a show stays stopped, and the others cannot be sent to an address over and over by someone else.
+We keep a record of which of these was sent to an account and when, without its content, so the credit notice is sent only once, the note about a stopped show is not repeated while a show stays stopped, and the others cannot be sent to an address over and over by someone else.
 
 Legal basis: performance of a contract.
 
@@ -230,7 +237,7 @@ We share data with the following processors:
 |---|---|---|
 | Cloudflare | Workers compute, R2 audio storage, CDN | Global |
 | Neon | PostgreSQL database | us-east-1, United States |
-| Resend | Transactional email (magic link, sign-in codes, account notices) | United States |
+| Resend | Transactional email (sign-in and signup codes, confirmation links, account notices) | United States |
 | Stripe | Payment processing | United States |
 | Sentry | Error tracking | EU (de.sentry.io) |
 | Mixpanel | Usage analytics | United States |
@@ -290,6 +297,7 @@ We do not use cookies anywhere on withpotion.io.
 | Connector access tokens (stored hashed) | Purged 30 days after they expire or are revoked; removed with the account |
 | Reports about content, and records of what was removed | 3 years after the decision |
 | Upload links (stored hashed), with the episode details given when each was made | Purged a day after they expire; removed with the feed or the account |
+| Counts of codes emailed to an address | About two days |
 | Pending signups | Auto-expire and are purged daily |
 | Account deletion confirmations | Purged daily after completion or expiry |
 | Feed and episode request records | 14 days |
