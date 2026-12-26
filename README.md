@@ -24,7 +24,9 @@ Read this README to understand what Potion can do, then head to [api.withpotion.
 
 Potion speaks MCP at `https://api.withpotion.io/mcp`. In ChatGPT, add Potion from its page in the ChatGPT directory. In Claude, or any other assistant that can add an MCP server, add that address as a custom connector and choose to sign in with OAuth. Potion asks for your email address and emails you a code. Once you type it in, your assistant is connected, and if you're new to Potion this also creates your account. After that your assistant can make feeds and add episodes without you writing any code.
 
-In Claude's "Add custom connector" dialog, choose "Sign in now" under Authentication and "Register automatically" under OAuth client. Claude suggests other options for both, and Potion doesn't work with them.
+Claude's "Add custom connector" dialog comes in two versions. In the newer one, choose "OAuth" as the sign-in method and "Automatic registration (DCR)" as the OAuth client. In the older one, the same two choices are called "Sign in now" and "Register automatically". Claude may suggest something else for either, but Potion only works with these.
+
+In Cline, add the address as a streamable HTTP server. If Potion shows up in the list but isn't signed in, run `cline mcp`, choose "Authorize OAuth" and then "potion".
 
 Code that calls the HTTP API directly, rather than through an assistant's connector, authenticates with a `pk_` API key as a bearer token. The [API docs](https://api.withpotion.io/docs) describe how to get one.
 
@@ -40,6 +42,14 @@ This repo is also a plugin marketplace, so Potion installs as a plugin:
 ```
 
 The plugin adds the connector. Potion's server also offers skills for the feed workflow, for uploading audio from your own machine, and for the part people get stuck on, which is adding the feed in their podcast app; Claude loads them where it supports skills from an MCP server. The connector signs you in over OAuth, so there is no key to paste. Source is in [`plugins/potion/`](plugins/potion/).
+
+You can also add the connector to Claude Code without the plugin:
+
+```
+claude mcp add --transport http potion https://api.withpotion.io/mcp
+```
+
+Then type `/mcp` in Claude Code, pick `potion` and sign in.
 
 ## Example Use Cases
 

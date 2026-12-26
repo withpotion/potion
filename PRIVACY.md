@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Effective date**: February 23, 2026
-**Last updated**: December 24, 2026
+**Last updated**: December 26, 2026
 
 Potion (withpotion.io) is operated by 9592 Solutions UG (haftungsbeschrankt), Fahrstr. 217, 40221 Dusseldorf, Germany. We are the data controller for the personal data described in this policy.
 
@@ -144,7 +144,7 @@ Besides sign-in and signup codes and confirmation links, Potion sends seven kind
 - when a subscriber asks for it from the plan page or at `api.withpotion.io/billing`: a link to the Stripe billing page.
 - when someone ticks one of the email preferences, on the plan page or on the sign-in page: a request to confirm it, sent to the account's own address.
 - when a fault on Potion's side stopped something you tried to do, such as narration or an upload that failed: a note saying what went wrong, that it is fixed and how to try again. It goes once for each such fault and mentions no plan and no price.
-- when a feed that had a new episode on most days has had none for more than two days: that it stopped, and where a paused scheduled task can be turned back on, in the assistant the account connects through when there is only one. We work this out from when the feed's episodes and narration requests were made, and which assistant it is from the name that assistant registered when it connected. It is sent at most once each time a show stops and at most once in 14 days, and it mentions no plan and no price.
+- when a show seems to have stopped: a feed that had a new episode on most days has had none for more than two days, or a feed that got its episodes from a scheduled task, or one a week, has had none for more than nine days (longer if its episodes usually came further apart). The email says that the show stopped and where a paused scheduled task can be turned back on, in the assistant the account connects through when there is only one. We work this out from when the feed's episodes and narration requests were made and whether a scheduled task started them, where the assistant said so, and which assistant it is from the name that assistant registered when it connected. It is sent at most once each time a show stops and at most once in 14 days, and it mentions no plan and no price.
 - when the account's API key is changed: that there is a new key and the old one has stopped working. It mentions no plan and no price.
 - when the owner of a feed invites someone to help manage it: an invitation to the invited address, naming the owner's email address and the feed's title, with a link to accept. It mentions no plan and no price. An owner can send a limited number of these a day, and the same address is not sent another within an hour.
 
